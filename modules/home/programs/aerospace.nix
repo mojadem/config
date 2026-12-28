@@ -4,6 +4,8 @@
     launchd.enable = true;
 
     settings = {
+      config-version = 2;
+
       gaps = {
         inner.horizontal = 5;
         inner.vertical = 5;
