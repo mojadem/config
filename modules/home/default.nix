@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./clipboard.nix
     ./passage.nix
     ./programs/fish
     ./programs/git.nix
