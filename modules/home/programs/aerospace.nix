@@ -50,6 +50,7 @@
 
         alt-ctrl-space = "mode service";
         alt-enter = ''exec-and-forget open -na "$HOME/Applications/Home Manager Apps/Ghostty.app"'';
+        cmd-shift-6 = "exec-and-forget /opt/homebrew/bin/ocr";
       };
 
       mode.service.binding = {
