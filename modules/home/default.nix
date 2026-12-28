@@ -19,7 +19,6 @@
     age
     aspell
     aspellDicts.en
-    bat
     chafa
     diffr
     fd
@@ -57,6 +56,11 @@
     yamlfmt
     yubikey-manager
   ];
+
+  programs.bat = {
+    enable = true;
+    config.theme = "gruvbox-dark";
+  };
 
   programs.direnv = {
     enable = true;
