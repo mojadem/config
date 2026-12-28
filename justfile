@@ -7,8 +7,12 @@ default:
 
 update:
     nix flake update
-    nix flake check
+    @just check
     @just diff
+
+check:
+    nix flake check
+    nix eval --json .#darwinConfigurations --apply 'builtins.mapAttrs (_: host: host.system.drvPath)'
 
 diff:
     @just _build-{{ os() }}
