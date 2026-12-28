@@ -31,7 +31,10 @@
     description = "Matt Dembiczak";
     shell = pkgs.fish;
   };
-  programs.fish.enable = true;
+  programs.fish = {
+    enable = true;
+    useBabelfish = true;
+  };
 
   nixpkgs.config.allowUnfree = true;
   time.timeZone = "America/New_York";
