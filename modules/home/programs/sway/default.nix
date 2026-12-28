@@ -1,6 +1,7 @@
 {
   imports = [
     ../fuzzel.nix
+    ../mako.nix
     ../slstatus
   ];
 

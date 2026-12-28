@@ -2,7 +2,6 @@ include /etc/sway/config.d/*
 include ~/.config/sway/conf.d/*
 
 exec wl-paste --watch cliphist store
-exec_always "killall mako; mako &"
 
 input type:pointer {
 	accel_profile "flat"

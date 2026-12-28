@@ -7,7 +7,6 @@
       cliphist
       grim
       libnotify
-      mako
       mpv
       slurp
       swayimg
