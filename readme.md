@@ -1,3 +1,3 @@
-# dotfiles
+# config
 
-My dotfiles, managed with [Nix](https://github.com/NixOS/nix) and [Home Manager](https://github.com/nix-community/home-manager).
+My system configuration, managed with [Nix](https://nixos.org/).
