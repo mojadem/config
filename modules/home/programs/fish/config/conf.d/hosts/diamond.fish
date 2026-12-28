@@ -37,8 +37,9 @@ function _init_mise --on-event init_done
 end
 
 function pi --wraps pi
-    set -lx OPENAI_API_KEY (pass show api/openai)
     set -lx OPENROUTER_API_KEY (pass show api/openrouter)
+    set -lx ANTHROPIC_API_KEY (pass show api/anthropic)
+    set -lx OPENAI_API_KEY (pass show api/openai)
 
     command pi $argv
 end
