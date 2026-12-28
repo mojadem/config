@@ -21,7 +21,6 @@
     aspellDicts.en
     chafa
     diffr
-    fd
     ffmpeg
     figlet
     fzf
@@ -65,6 +64,14 @@
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
+  };
+
+  programs.fd = {
+    enable = true;
+    ignores = [
+      ".git/"
+      "node_modules/"
+    ];
   };
 
   xdg.enable = true;
