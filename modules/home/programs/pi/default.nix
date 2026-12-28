@@ -8,6 +8,8 @@ let
   };
 in
 {
+  home.sessionVariables.PI_OFFLINE = "1";
+
   home.file = {
     ".pi/agent/AGENTS.md" = link "AGENTS.md";
     ".pi/agent/keybindings.json" = link "keybindings.json";
