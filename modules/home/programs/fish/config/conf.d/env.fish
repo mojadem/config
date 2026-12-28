@@ -19,5 +19,4 @@ set -x FZF_DEFAULT_OPTS "\
 	--style=minimal \
 	--color=bg:black,fg:white,hl:green,bg+:#32302f,fg+:bright-white,hl+:green,prompt:cyan,input-fg:bright-white,pointer:white,marker:white"
 
-status is-interactive && set -x GPG_TTY (tty)
 status is-interactive && type -q vivid && set -x LS_COLORS (vivid generate gruvbox-dark)
