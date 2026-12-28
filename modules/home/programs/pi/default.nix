@@ -10,7 +10,6 @@ in
 {
   home.file = {
     ".pi/agent/AGENTS.md" = link "AGENTS.md";
-    ".pi/agent/APPEND_SYSTEM.md" = link "APPEND_SYSTEM.md";
     ".pi/agent/keybindings.json" = link "keybindings.json";
 
     ".pi/agent/extensions" = link "extensions";
