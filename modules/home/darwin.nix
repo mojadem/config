@@ -1,8 +1,9 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./programs/aerospace.nix ];
+
   home.packages = with pkgs; [
-    aerospace
     coreutils
     stats
   ];
