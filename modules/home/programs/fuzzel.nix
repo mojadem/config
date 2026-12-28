@@ -1,0 +1,27 @@
+{
+  programs.fuzzel = {
+    enable = true;
+
+    settings = {
+      main = {
+        horizontal-pad = 10;
+        vertical-pad = 5;
+        inner-pad = 5;
+      };
+
+      colors = {
+        background = "282828ff"; # bg
+        text = "ebdbb2ff"; # fg
+        prompt = "b8bb26ff"; # green-bright
+        input = "8ec07cff"; # aqua-bright
+        match = "8ec07cff"; # aqua-bright
+        selection = "32302fff"; # bg_s
+        selection-text = "689d6aff"; # aqua
+        selection-match = "8ec07cff"; # aqua-bright
+        border = "ebdbb2ff"; # fg
+      };
+
+      border.radius = 0;
+    };
+  };
+}
