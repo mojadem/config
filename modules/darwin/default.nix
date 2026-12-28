@@ -7,6 +7,7 @@
   system.primaryUser = username; # needed for homebrew
   homebrew = {
     enable = true;
+    casks = [ "spotify" ];
     taps = [
       "schappim/ocr"
     ];
