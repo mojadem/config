@@ -45,7 +45,6 @@
     rsync
     shfmt
     sl
-    stow
     stylua
     tealdeer
     tmux

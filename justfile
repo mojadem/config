@@ -36,19 +36,6 @@ _rebuild-macos:
 rebuild-boot:
     sudo nixos-rebuild boot --flake .#{{ host }}
 
-stow:
-    ls stow/ | xargs stow --restow --dir stow/ --target ~ --dotfiles
-
-unstow:
-    ls stow/ | xargs stow --delete --dir stow/ --target ~ --dotfiles
-
-mk-package PACKAGE:
-    mkdir -p stow/{{ PACKAGE }}/dot-config/{{ PACKAGE }}
-
-rm-package PACKAGE:
-    stow --delete --dir stow/ --target ~ --dotfiles {{ PACKAGE }}
-    rm -rf stow/{{ PACKAGE }}
-
 sync-pi-deps:
     version="$(pi --version)" && \
     nix shell --inputs-from . nixpkgs#nodejs --command npm \
