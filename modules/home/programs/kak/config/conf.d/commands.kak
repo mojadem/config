@@ -86,7 +86,7 @@ define-command -override yank-join -docstring '
 
 define-command -override -hidden pick-file %{
     evaluate-commands %sh{
-        file=$(fd --type=file --hidden | fish -N "$kak_config/scripts/fzf-pane.fish" \
+        file=$(fd --type=file --hidden | TMUX_PANE="$kak_client_env_TMUX_PANE" fish -N "$kak_config/scripts/fzf-pane.fish" \
             --bind 'tab:toggle-preview' \
             --preview 'bat {1} --color=always --style=plain' \
         )
