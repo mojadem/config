@@ -104,17 +104,6 @@ define-command -override -hidden pick-buffer %{
     }
 }
 
-define-command -override -hidden pick-buffers-to-delete %{
-    evaluate-commands %sh{
-        buffers=$(echo $kak_buflist | tr ' ' '\n' | fzf --tmux=center,border-native --multi)
-        [ -z "$buffers" ] && exit
-
-        for b in $buffers; do
-            echo "delete-buffer $b"
-        done
-    }
-}
-
 define-command -override delete-buffers-all -docstring '
     delete-buffers-all: delete all buffers, excluding *debug* and *scratch*
 ' %{
