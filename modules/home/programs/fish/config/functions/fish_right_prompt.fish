@@ -1,5 +1,5 @@
 function fish_right_prompt
-    set prompt
+    set prompt (set_color blue)
 
     if set -q VIRTUAL_ENV_PROMPT
         set -a prompt '[venv]'
@@ -13,5 +13,9 @@ function fish_right_prompt
         set -a prompt '[private]'
     end
 
-    echo (set_color blue) $prompt
+    if contains -- --final-rendering $argv
+        set -a prompt (set_color brblack) (date '+%m-%d %T')
+    end
+
+    echo $prompt
 end
