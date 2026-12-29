@@ -98,7 +98,7 @@ define-command -override -hidden pick-file %{
 
 define-command -override -hidden pick-buffer %{
     evaluate-commands %sh{
-        buffer=$(echo $kak_buflist | tr ' ' '\n' | fzf --tmux=center,border-native)
+        buffer=$(echo $kak_buflist | tr ' ' '\n' | TMUX_PANE="$kak_client_env_TMUX_PANE" fish -N "$kak_config/scripts/fzf-pane.fish")
         if [ -z "$buffer" ]; then exit; fi
         echo "buffer $buffer"
     }
@@ -121,7 +121,11 @@ alias global dba delete-buffers-all
 define-command -override -hidden pick-line %{
     evaluate-commands %sh{
         echo "write $kak_response_fifo" > $kak_command_fifo
-        selected_line_number=$(cat $kak_response_fifo | nl -n ln -b a -s : | fzf --tmux=center,80%,border-native --tiebreak=index --delimiter=: --with-nth=2.. --accept-nth=1)
+        selected_line_number=$(
+            nl -n ln -b a -s : < "$kak_response_fifo" |
+                TMUX_PANE="$kak_client_env_TMUX_PANE" fish -N "$kak_config/scripts/fzf-pane.fish" \
+                    --tiebreak=index --delimiter=: --with-nth=2.. --accept-nth=1
+        )
         if [ -z "$selected_line_number" ]; then exit; fi
         echo "execute-keys ${selected_line_number}g"
     }
@@ -130,7 +134,7 @@ define-command -override -hidden pick-line %{
 define-command -override -hidden fuzzy-grep %{
     evaluate-commands %sh{
         selection=$(
-            fzf \
+            TMUX_PANE="$kak_client_env_TMUX_PANE" fish -N "$kak_config/scripts/fzf-pane.fish" </dev/null \
                 --accept-nth '{1} {2} {3}' \
                 --ansi \
                 --bind 'change:reload:rg --color=always --line-number --column --smart-case --regexp={q} || true' \
@@ -138,8 +142,7 @@ define-command -override -hidden fuzzy-grep %{
                 --delimiter : \
                 --disabled \
                 --preview 'bat {1} --highlight-line {2} --color=always --style=plain' \
-                --preview-window '+{2}/2' \
-                --tmux=center,border-native,90% \
+                --preview-window '+{2}/2'
        )
        [ -z "$selection" ] && exit
 
@@ -149,7 +152,7 @@ define-command -override -hidden fuzzy-grep %{
 
 define-command -override -hidden touch-new-file %{
     evaluate-commands %sh{
-        basedir=$(fd --type=directory | fzf --tmux=center,border-native)
+        basedir=$(fd --type=directory | TMUX_PANE="$kak_client_env_TMUX_PANE" fish -N "$kak_config/scripts/fzf-pane.fish")
         [ -z "$basedir" ] && exit
 
         tempbuf="temp-$(date +%s)"
