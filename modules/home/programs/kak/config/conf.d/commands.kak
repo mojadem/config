@@ -155,13 +155,7 @@ define-command -override -hidden touch-new-file %{
         basedir=$(fd --type=directory | TMUX_PANE="$kak_client_env_TMUX_PANE" fish -N "$kak_config/scripts/fzf-pane.fish")
         [ -z "$basedir" ] && exit
 
-        tempbuf="temp-$(date +%s)"
-        tmux display-popup -E "read -c $basedir | tmux load-buffer -b $tempbuf -"
-        path=$(tmux show-buffer -b $tempbuf)
-        tmux delete-buffer -b $tempbuf
-        [ -z "$path" ] && exit
-
-        echo "edit $path"
+        printf '%s\n' "prompt -init '$basedir' 'New file: ' %{ edit %val{text} }"
     }
 }
 
