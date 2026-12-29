@@ -89,6 +89,7 @@ define-command -override -hidden pick-file %{
         file=$(fd --type=file --hidden | TMUX_PANE="$kak_client_env_TMUX_PANE" fish -N "$kak_config/scripts/fzf-pane.fish" \
             --bind 'tab:toggle-preview' \
             --preview 'bat {1} --color=always --style=plain' \
+            --preview-window hidden \
         )
         if [ -z "$file" ]; then exit; fi
         echo "edit -existing $file"
