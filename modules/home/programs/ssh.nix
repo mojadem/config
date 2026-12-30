@@ -15,6 +15,11 @@
         ];
       };
 
+      "spade" = {
+        HostName = "spade.local";
+        User = "mojadem";
+      };
+
       "hetzner" = {
         HostName = "5.161.176.191";
         User = "root";
