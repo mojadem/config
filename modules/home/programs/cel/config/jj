@@ -35,6 +35,6 @@ ba: jj bookmark advance
 <rba: jj bookmark advance --to (read)
 
 gf: jj git fetch
-gp: jj git push -b (read -P 'bookmark> ')
+gp: jj git push
 
 ?: cat ~/.config/cel/jj
