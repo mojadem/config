@@ -34,6 +34,10 @@
   };
 
   services.pcscd.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+  };
 
   systemd.network.links."10-monitor-eth" = {
     matchConfig.MACAddress = "b4:e9:b8:6c:eb:27";
