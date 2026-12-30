@@ -16,5 +16,9 @@
   home-manager.users.${username} = ./home.nix;
 
   services.openssh.enable = true;
-  services.avahi.enable = true;
+  services.avahi = {
+    enable = true;
+    settings.publish.disable-publishing = false;
+    settings.publish.publish-addresses = true;
+  };
 }
