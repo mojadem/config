@@ -4,6 +4,7 @@
   imports = [
     ./clipboard.nix
     ./passage.nix
+    ./programs/cel
     ./programs/fish
     ./programs/git.nix
     ./programs/jj.nix

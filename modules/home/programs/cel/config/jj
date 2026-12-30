@@ -1,0 +1,40 @@
+>R: ~/.config/cel/jj-revisions
+
+s: jj status
+u: jj undo
+
+l: jj log
+n: jj new
+a: jj abandon
+vv: jj diff
+vs: jj diff --stat
+d: jj describe
+q: jj squash --use-destination-message
+
+<rl: jj log -r (read)
+<rn: jj new -r (read)
+<re: jj edit -r (read)
+<ra: jj abandon -r (read)
+<rvv: jj diff -r (read)
+<rvs: jj diff --stat -r (read)
+<rd: jj describe -r (read)
+
+# squash selection into its root's parent
+<rqq: set revs (read) && jj squash --from "$revs" --into "roots($revs)-" --use-destination-message
+# squash current into selection
+<rqt: jj squash --into (read) --use-destination-message
+# fold current stack into selection
+<rqf: set base (read) && jj squash --from "($base)+::@" --into "$base" --use-destination-message
+
+<rrr: jj rebase -r @ -o (read)
+<rrs: jj rebase -s @ -o (read)
+
+bl: jj bookmark list
+bs: jj bookmark set (read -P 'bookmark> ')
+ba: jj bookmark advance
+<rba: jj bookmark advance --to (read)
+
+gf: jj git fetch
+gp: jj git push -b (read -P 'bookmark> ')
+
+?: cat ~/.config/cel/jj

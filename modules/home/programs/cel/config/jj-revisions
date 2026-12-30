@@ -1,0 +1,18 @@
+#!/usr/bin/env fish
+
+jj log -r '..@ | heads(mutable())' --no-graph --color=always -T '
+    change_id.shortest(8) ++ " " ++ separate(" ",
+        if(current_working_copy, "[@]", if(!self.contained_in("::@"), "[head]")),
+        coalesce(description.first_line(), "(no description set)"),
+        bookmarks,
+    ) ++ "\n"
+' | fzf --ansi --multi --no-sort --layout=reverse --wrap=word --accept-nth 1 \
+	--with-shell 'sh -c' \
+	--preview 'jj show --no-pager --color=always -r {1}' \
+	--preview-window 'right:50%:wrap-word' \
+	--bind 'pgup:preview-page-up,pgdn:preview-page-down' \
+	--bind 'ctrl-u:preview-half-page-up,ctrl-d:preview-half-page-down' \
+	--bind 'ctrl-/:change-preview-window(down,80%|hidden|)' |
+	string join ' | '
+
+exit $pipestatus[2]
